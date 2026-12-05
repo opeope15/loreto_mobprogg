@@ -11,16 +11,18 @@ class NewsfeedCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
-  final int? numOfLikes;
-  final bool? hasImage;
+  final int numOfLikes;
+  final bool hasPlaceholder; // shows a placeholder box instead of a photo
+  final String? imagePath; // optional real image from assets
 
   const NewsfeedCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
-    this.numOfLikes,
-    this.hasImage,
+    this.numOfLikes = 0,
+    this.hasPlaceholder = false,
+    this.imagePath,
   });
 
   @override
@@ -84,15 +86,21 @@ class NewsfeedCard extends StatelessWidget {
 
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            // Post Image
-            if (hasImage == true)
-              const PostImage(imagePath: 'assets/images/iron_man.jpg'),
+            // Post Image / Placeholder (optional)
+            if (hasPlaceholder)
+              SizedBox(
+                width: double.infinity,
+                height: ScreenUtil().setHeight(250),
+                child: const Placeholder(),
+              )
+            else if (imagePath != null)
+              PostImage(imagePath: imagePath),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 LikeButton(
-                  numberOfLikes: numOfLikes ?? 0,
+                  numberOfLikes: numOfLikes,
                   onPressed: () {
                     // Like button action
                   },

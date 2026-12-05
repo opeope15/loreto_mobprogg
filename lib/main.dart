@@ -1,4 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:loreto_mobprog/constants.dart';
 import 'package:loreto_mobprog/screens/home_screen.dart';
 import 'package:loreto_mobprog/screens/newsfeed_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,10 +20,10 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: appName,
           initialRoute: '/home',
           routes: {
-            '/newsfeed': (context) => NewsfeedScreen(),
+            '/newsfeed': (context) => const NewsfeedScreen(),
             '/home': (context) => const HomeScreen(),
           },
         );
