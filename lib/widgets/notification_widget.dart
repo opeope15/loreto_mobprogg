@@ -1,6 +1,8 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:loreto_mobprog/constants.dart';
 import 'package:loreto_mobprog/widgets/custom_text.dart';
+import 'package:loreto_mobprog/widgets/profile_avatar.dart';
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
@@ -20,7 +22,7 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          const Icon(Icons.person),
+          ProfileAvatar(radius: 22, imagePath: profileImageFor(name)),
           SizedBox(width: ScreenUtil().setSp(10)),
           Expanded(
             child: Column(

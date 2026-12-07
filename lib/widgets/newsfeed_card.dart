@@ -42,7 +42,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const ProfileAvatar(radius: 20),
+                ProfileAvatar(radius: 20, imagePath: profileImageFor(userName)),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
