@@ -4,17 +4,21 @@ import 'package:loreto_mobprog/constants.dart';
 import 'package:loreto_mobprog/widgets/custom_text.dart';
 import 'package:loreto_mobprog/widgets/profile_avatar.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage = '',
+    this.postLabel = 'Post: ',
   });
 
   final String name;
   final String post;
   final String description;
+  final String avatarImage; // asset path or network URL (empty = fallback)
+  final String postLabel; // text before the post line (use '' for About)
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,12 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          ProfileAvatar(radius: 22, imagePath: profileImageFor(name)),
+          ProfileAvatar(
+            radius: 22,
+            imagePath: avatarImage.isNotEmpty
+                ? avatarImage
+                : profileImageFor(name),
+          ),
           SizedBox(width: ScreenUtil().setSp(10)),
           Expanded(
             child: Column(
@@ -35,7 +44,7 @@ class NotificationWidget extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
                 CustomText(
-                  text: 'Post: $post',
+                  text: '$postLabel$post',
                   fontSize: ScreenUtil().setSp(13),
                   color: Colors.black,
                 ),

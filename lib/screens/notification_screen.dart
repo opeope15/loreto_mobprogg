@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:loreto_mobprog/widgets/notification_widget.dart';
+import 'package:loreto_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -124,10 +124,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            avatarImage: item['image'] ?? '',
           );
         },
       ),

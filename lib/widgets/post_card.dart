@@ -7,19 +7,21 @@ import 'package:loreto_mobprog/widgets/profile_avatar.dart';
 import 'package:loreto_mobprog/widgets/like_button.dart';
 import 'package:loreto_mobprog/widgets/comment_button.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
+  final String avatarImage; // asset path or network URL (empty = fallback)
   final int numOfLikes;
   final bool hasPlaceholder; // shows a placeholder box instead of a photo
   final String? imagePath; // optional real image from assets
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
+    this.avatarImage = '',
     this.numOfLikes = 0,
     this.hasPlaceholder = false,
     this.imagePath,
@@ -42,7 +44,12 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                ProfileAvatar(radius: 20, imagePath: profileImageFor(userName)),
+                ProfileAvatar(
+                  radius: 20,
+                  imagePath: avatarImage.isNotEmpty
+                      ? avatarImage
+                      : profileImageFor(userName),
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +131,10 @@ class NewsfeedCard extends StatelessWidget {
 
             Row(
               children: [
-                const ProfileAvatar(radius: 15),
+                const ProfileAvatar(
+                  radius: 15,
+                  imagePath: 'assets/images/chris_dp.jpg',
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(

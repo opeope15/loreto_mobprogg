@@ -19,8 +19,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Dynamic AppBar titles (Enhancement 2) - one per bottom navigation item.
-  // Index 0 shows the app name, the others show the name of the page.
-  final List<String> _titles = const [appName, 'Notifications', 'Profile'];
+  // Index 0 = app name, 1 = Notifications, 2 = app name (Profile tab).
+  final List<String> _titles = const [appName, 'Notifications', appName];
 
   @override
   void dispose() {
@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isHome = _selectedIndex == 0;
+    final bool isNotif = _selectedIndex == 1;
 
     return Scaffold(
       appBar: AppBar(
@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: CustomText(
           text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: isHome ? fbPrimary : Colors.black,
+          color: isNotif ? Colors.black : fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
